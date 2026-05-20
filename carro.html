@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>MARA BOTS | Carrito de Compras</title>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;600;800&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+    :root {
+      --bg-dark: #070b14;
+      --glass-bg: rgba(13, 22, 38, 0.55);
+      --glass-border: rgba(255, 255, 255, 0.08);
+      --glass-highlight: rgba(255, 255, 255, 0.15);
+      --text-main: #f0f4f8;
+      --text-muted: #94a3b8;
+      --pastel-blue: #93c5fd;
+      --pastel-cyan: #67e8f9;
+      --success: #34d399;
+      --danger: #fb7185;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--bg-dark) url('https://images.unsplash.com/photo-1551244072-5d12893278ab?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80') no-repeat center center fixed;
+      background-size: cover;
+      color: var(--text-main);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    .glass {
+      background: var(--glass-bg);
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      border: 1px solid var(--glass-border);
+      border-radius: 24px;
+      box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+    }
+    .container { max-width: 1200px; margin: 0 auto; padding: 20px; width: 100%; }
+    section { margin-bottom: 60px; }
+    h1, h2, h3 {
+      font-family: 'Lexend', sans-serif;
+      color: var(--pastel-cyan);
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+    header {
+      position: sticky;
+      top: 15px;
+      z-index: 1000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 30px;
+      margin: 0 20px;
+      border-radius: 30px;
+    }
+    .logo {
+      font-family: 'Lexend', sans-serif;
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--text-main);
+      letter-spacing: 1px;
+      white-space: nowrap;
+    }
+    nav ul {
+      display: flex;
+      gap: 20px;
+      list-style: none;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    nav ul li a {
+      text-decoration: none;
+      color: var(--text-main);
+      font-weight: 500;
+      font-size: 0.95rem;
+      padding: 8px 16px;
+      border-radius: 20px;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    nav ul li a:hover { background: var(--glass-highlight); color: var(--pastel-cyan); }
+    nav ul li a.active-link { background: rgba(103, 232, 249, 0.12); color: var(--pastel-cyan); border: 1px solid rgba(103, 232, 249, 0.25); }
+    .cart-icon {
+      font-size: 1.4rem;
+      padding: 5px 12px !important;
+      background: rgba(103, 232, 249, 0.1);
+      border: 1px solid var(--pastel-cyan);
+      position: relative;
+      min-height: 40px;
+    }
+    .cart-badge {
+      position: absolute;
+      top: -6px;
+      right: -6px;
+      background: var(--pastel-blue);
+      color: #000;
+      font-size: 0.7rem;
+      font-weight: 800;
+      border-radius: 999px;
+      padding: 2px 6px;
+      min-width: 20px;
+      text-align: center;
+      display: none;
+    }
+    .btn-glass {
+      display: inline-block;
+      padding: 12px 28px;
+      background: transparent;
+      border: 1px solid var(--glass-highlight);
+      backdrop-filter: blur(5px);
+      color: var(--pastel-cyan);
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      text-align: center;
+    }
+    .btn-glass:hover { background: var(--glass-highlight); border-color: var(--pastel-cyan); color: #fff; transform: translateY(-2px); }
+    footer {
+      border-radius: 30px 30px 0 0;
+      padding: 40px 20px;
+      text-align: center;
+      margin-top: 60px;
+      border-bottom: none;
+    }
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      list-style: none;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+    .footer-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: 0.3s;
+    }
+    .footer-links a:hover { color: var(--pastel-cyan); }
+    @media (max-width: 768px) {
+      header { flex-direction: column; gap: 15px; border-radius: 18px; padding: 16px; }
+      nav ul { justify-content: center; gap: 10px; }
+      nav ul li a { font-size: 0.9rem; padding: 8px 12px; }
+    }
+
+.container { max-width: 1200px; margin: 0 auto; padding: 20px; width: 100%; min-height: 70vh; }
+.page-title { text-align: center; padding: 30px 20px; margin-bottom: 30px; }
+.page-title h1 { font-size: 2.6rem; margin-bottom: 5px; }
+.cart-note { padding: 34px 40px; margin-bottom: 30px; display: flex; justify-content: space-between; gap: 30px; align-items: center; flex-wrap: wrap; }
+.cart-note p { color: var(--text-muted); max-width: 760px; text-align: justify; }
+.cart-container { padding: 40px; display: flex; flex-direction: column; gap: 20px; }
+.cart-list { display: flex; flex-direction: column; gap: 18px; }
+.cart-item { display: grid; grid-template-columns: 104px minmax(220px, 1.7fr) auto auto auto; align-items: center; gap: 18px; padding: 18px 20px; background: rgba(255,255,255,0.05); border-radius: 16px; border: 1px solid var(--glass-border); transition: 0.3s; width: 100%; }
+.cart-item:hover { border-color: var(--pastel-blue); }
+.item-thumb { width: 92px; height: 92px; border-radius: 16px; overflow: hidden; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.08); flex-shrink: 0; }
+.item-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.item-info { min-width: 0; }
+.item-info h3 { margin-bottom: 4px; font-size: 1.05rem; color: #fff; line-height: 1.25; }
+.item-info p { color: var(--text-muted); font-size: 0.82rem; }
+.item-controls { display: flex; align-items: center; gap: 12px; justify-content: center; white-space: nowrap; }
+.qty-btn { background: var(--glass-highlight); color: #fff; border: none; width: 34px; height: 34px; border-radius: 50%; font-size: 1.1rem; cursor: pointer; transition: 0.3s; display: flex; align-items: center; justify-content: center; }
+.qty-btn:hover { background: var(--pastel-cyan); color: #000; }
+.qty-input { width: 48px; background: transparent; border: none; color: #fff; text-align: center; font-size: 1rem; font-family: 'Poppins'; }
+.item-price { text-align: right; font-weight: bold; font-size: 1.05rem; color: var(--pastel-cyan); min-width: 110px; }
+.btn-delete { background: transparent; border: 1px solid var(--danger); color: var(--danger); padding: 8px 14px; border-radius: 12px; cursor: pointer; transition: 0.3s; font-size: 0.88rem; }
+.btn-delete:hover { background: var(--danger); color: #fff; }
+.cart-summary { margin-top: 30px; border-top: 2px solid var(--glass-border); padding-top: 30px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; }
+.total-box h2 { font-size: 2rem; color: #fff; margin: 0; }
+.btn-checkout { background: var(--success); color: #000; padding: 15px 40px; font-size: 1.1rem; font-weight: bold; border-radius: 20px; border: none; cursor: pointer; transition: 0.3s; }
+.btn-checkout:hover { transform: scale(1.05); box-shadow: 0 10px 20px rgba(52, 211, 153, 0.3); }
+.empty-state { text-align: center; color: var(--text-muted); display: none; padding: 40px; }
+.cart-info-card { padding: 36px 40px; margin-bottom: 26px; display: flex; gap: 30px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+.cart-info-card p { max-width: 800px; color: var(--text-muted); text-align: justify; }
+.summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px; margin-top: 20px; width: 100%; }
+.summary-chip { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 18px; padding: 16px 18px; }
+.summary-chip strong { display: block; color: var(--pastel-cyan); margin-bottom: 8px; }
+</style></head>
+<body>
+<header class="glass"><div class="logo">MARA BOTS</div><nav><ul><li><a href="index.html">INICIO</a></li>
+        <li><a href="objetivo.html">OBJETIVOS</a></li>
+        <li><a href="productos.html">PRODUCTOS</a></li>
+        <li><a href="tienda.html">TIENDA</a></li>
+        <li><a href="dudas.html">DUDAS</a></li>
+        <li><a href="carro.html" class="cart-icon" title="Ver Carrito">🛒<span class="cart-badge" id="cartBadge">0</span></a></li></ul></nav></header>
+<div class="container">
+  <div class="page-title glass" style="margin-top: 20px;"><h1>Tu Flota a la Medida</h1><p style="color: var(--text-muted);">Gestiona tus productos seleccionados con actualización en tiempo real.</p></div>
+  <section class="cart-info-card glass">
+    <div style="flex:1; min-width: 280px;">
+      <h2>Carrito sincronizado</h2>
+      <p>Los productos agregados desde la Tienda se reflejan aquí de inmediato. Puedes cambiar cantidades, eliminar artículos y ver el total actualizado sin recargar la página.</p>
+      <div class="summary-grid">
+        <div class="summary-chip"><strong>Tiempo real</strong>Sincronización con almacenamiento local.</div>
+        <div class="summary-chip"><strong>Visual</strong>Imagen de referencia a la izquierda de cada producto.</div>
+        <div class="summary-chip"><strong>Orden</strong>Márgenes y ancho uniforme en toda la interfaz.</div>
+      </div>
+    </div>
+    <div style="min-width: 240px; max-width: 300px; width: 100%; border-radius: 18px; overflow: hidden; border: 1px solid rgba(255,255,255,0.08);"><img src="https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=900&q=80" alt="Carrito MARA" style="width:100%; height: 100%; min-height: 180px; object-fit: cover; display:block;"></div>
+  </section>
+  <div class="cart-container glass" id="cart-list">
+    <div class="cart-list" id="cart-items"></div>
+    <div class="cart-summary" id="cart-summary"><div class="total-box"><p style="color: var(--text-muted);">Total Estimado:</p><h2 id="total-price">$0 USD</h2></div><button class="btn-checkout" onclick="alert('Iniciando pasarela de pago seguro empresarial...')">Proceder al Pago</button></div>
+    <div class="empty-state" id="empty-state"><h2>Tu carrito está vacío</h2><p>Visita nuestra Tienda para armar tu flota oceánica.</p><a href="tienda.html" class="btn-glass" style="display:inline-block; margin-top:20px; width:200px; padding:10px; text-decoration:none; text-align:center;">Ir a Tienda</a></div>
+  </div>
+</div>
+<footer class="glass container" style="margin-bottom: 20px; width: calc(100% - 40px);"><ul class="footer-links"><li><a href="index.html">INICIO</a></li><li><a href="objetivo.html">OBJETIVOS</a></li><li><a href="productos.html">PRODUCTOS</a></li><li><a href="tienda.html">TIENDA</a></li><li><a href="dudas.html">DUDAS</a></li></ul><p style="color: var(--text-muted); font-size: 0.9rem;">&copy; 2026 MARA BOTS. Todas las compras son seguras y auditadas.</p></footer>
+<script>
+const PRODUCT_CATALOG = {"maraiano-base": {"id": "maraiano-base", "name": "MARAiano (Unidad Base)", "price": 12500, "desc": "Robot recolector de superficie diseñado para ríos urbanos. Incluye batería estándar y control remoto de emergencia.", "image": "https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=900&q=80"}, "maraande-oceanico": {"id": "maraande-oceanico", "name": "MARAande (Grado Oceánico)", "price": 55000, "desc": "Estación robótica pesada para mares abiertos. Incluye paneles solares y compactadora hidráulica.", "image": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80"}, "mararino-submarino": {"id": "mararino-submarino", "name": "MARArino (Submarino)", "price": 85000, "desc": "Vehículo subacuático para extracción de redes y chatarra en lecho marino. Incluye cable umbilical y sonar.", "image": "https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=900&q=80"}, "maraaereo-dron": {"id": "maraaereo-dron", "name": "MARAaéreo (Dron Explorador)", "price": 4200, "desc": "Unidad aérea de reconocimiento con cámara multiespectral para integrarse al enjambre recolector.", "image": "https://images.unsplash.com/photo-1579820010410-c10411aaaa88?auto=format&fit=crop&w=900&q=80"}, "raas-mensual": {"id": "raas-mensual", "name": "Suscripción RaaS (Mensual)", "price": 1500, "desc": "Robot as a Service. Alquila una unidad MARAiano operativa sin comprar el equipo. Mantenimiento incluido.", "image": "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=900&q=80"}, "estacion-solar-flotante": {"id": "estacion-solar-flotante", "name": "Estación Solar Flotante", "price": 25000, "desc": "Boyas de carga de inducción solar. Permite a los robots recargarse en alta mar sin volver a puerto.", "image": "https://images.unsplash.com/photo-1473448912268-2022ce9509d8?auto=format&fit=crop&w=900&q=80"}, "kit-corrientes": {"id": "kit-corrientes", "name": "Kit de Sensores de Corrientes", "price": 9800, "desc": "Conjunto de sondas para medir corrientes, temperatura y densidad de residuos en rutas críticas.", "image": "https://images.unsplash.com/photo-1518312386713-9b4d6d4b55c4?auto=format&fit=crop&w=900&q=80"}, "mantenimiento-premium": {"id": "mantenimiento-premium", "name": "Mantenimiento Premium", "price": 7600, "desc": "Servicio anual con revisión de motores, calibración de sensores y limpieza técnica completa.", "image": "https://images.unsplash.com/photo-1581092919535-7146e3d2f9b2?auto=format&fit=crop&w=900&q=80"}, "cartucho-nano": {"id": "cartucho-nano", "name": "Cartucho de Filtrado Nano", "price": 3200, "desc": "Cartuchos de reemplazo para la captación de microplásticos y sedimentos finos.", "image": "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=900&q=80"}, "software-satelital": {"id": "software-satelital", "name": "Software de Monitoreo Satelital", "price": 22000, "desc": "Plataforma web con mapas en vivo, alertas y reportes para supervisión de flota.", "image": "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=80"}, "brazo-repuesto": {"id": "brazo-repuesto", "name": "Brazo Robótico de Reemplazo", "price": 14000, "desc": "Brazo articulado de recambio para unidades de extracción con alta resistencia a la corrosión.", "image": "https://images.unsplash.com/photo-1527430253228-e93688616381?auto=format&fit=crop&w=900&q=80"}, "capacitacion-soporte": {"id": "capacitacion-soporte", "name": "Capacitación y Soporte Inicial", "price": 6500, "desc": "Acompañamiento técnico, entrenamiento del personal y puesta en marcha guiada.", "image": "https://images.unsplash.com/photo-1516321497487-e288fb19713f?auto=format&fit=crop&w=900&q=80"}};
+function renderCart() {
+  const cartItems = document.getElementById('cart-items');
+  const cartSummary = document.getElementById('cart-summary');
+  const emptyState = document.getElementById('empty-state');
+  const cart = getCart();
+  if (!cartItems || !cartSummary || !emptyState) return;
+  cartItems.innerHTML = '';
+  let total = 0;
+  if (!cart.length) {
+    cartSummary.style.display = 'none';
+    emptyState.style.display = 'block';
+    updateCartBadge();
+    return;
+  }
+  cartSummary.style.display = 'flex';
+  emptyState.style.display = 'none';
+  cart.forEach(item => {
+    const product = PRODUCT_CATALOG[item.id] || {};
+    const subtotal = Number(item.price) * Number(item.qty);
+    total += subtotal;
+    const row = document.createElement('div');
+    row.className = 'cart-item';
+    row.innerHTML = `
+      <div class="item-thumb"><img src="${item.image || product.image || ''}" alt="${item.name}"></div>
+      <div class="item-info"><h3>${item.name}</h3><p>${item.desc || product.desc || ''}</p></div>
+      <div class="item-controls"><button class="qty-btn" onclick="updateQty('${item.id}', -1)">-</button><input type="text" class="qty-input" value="${item.qty}" readonly><button class="qty-btn" onclick="updateQty('${item.id}', 1)">+</button></div>
+      <div class="item-price">$${subtotal.toLocaleString()} USD</div>
+      <button class="btn-delete" onclick="removeItem('${item.id}')">Eliminar</button>
+    `;
+    cartItems.appendChild(row);
+  });
+  document.getElementById('total-price').innerText = "$" + total.toLocaleString() + " USD";
+  updateCartBadge();
+}
+function updateQty(itemId, change) {
+  const cart = getCart();
+  const item = cart.find(entry => entry.id === itemId);
+  if (!item) return;
+  item.qty += change;
+  if (item.qty < 1) item.qty = 1;
+  saveCart(cart);
+  renderCart();
+}
+function removeItem(itemId) {
+  const cart = getCart().filter(entry => entry.id !== itemId);
+  saveCart(cart);
+  renderCart();
+}
+document.addEventListener('DOMContentLoaded', renderCart);
+window.addEventListener('storage', renderCart);
+
+    const CART_KEY = 'mara_cart';
+    function getCart() {
+      try {
+        const raw = localStorage.getItem(CART_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (error) {
+        console.warn('No se pudo leer el carrito:', error);
+        return [];
+      }
+    }
+    function saveCart(cart) {
+      localStorage.setItem(CART_KEY, JSON.stringify(cart));
+      updateCartBadge();
+    }
+    function getCartCount() {
+      return getCart().reduce((sum, item) => sum + (Number(item.qty) || 0), 0);
+    }
+    function updateCartBadge() {
+      const badge = document.getElementById('cartBadge');
+      if (!badge) return;
+      const count = getCartCount();
+      badge.textContent = count;
+      badge.style.display = count > 0 ? 'inline-flex' : 'none';
+    }
+    document.addEventListener('DOMContentLoaded', updateCartBadge);
+    window.addEventListener('storage', updateCartBadge);
+    function openModal(id) {
+      const overlay = document.getElementById(id);
+      if (!overlay) return;
+      overlay.style.display = 'flex';
+      requestAnimationFrame(() => overlay.classList.add('active'));
+    }
+    function closeModal(id) {
+      const overlay = document.getElementById(id);
+      if (!overlay) return;
+      overlay.classList.remove('active');
+      setTimeout(() => { overlay.style.display = 'none'; }, 300);
+    }
+    window.addEventListener('click', function(event) {
+      if (event.target && event.target.classList && event.target.classList.contains('modal-overlay')) {
+        event.target.classList.remove('active');
+        setTimeout(() => { event.target.style.display = 'none'; }, 300);
+      }
+    });
+
+</script>
+</body></html>
+

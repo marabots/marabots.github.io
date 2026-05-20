@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>MARA BOTS | Tienda</title>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;600;800&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+    :root {
+      --bg-dark: #070b14;
+      --glass-bg: rgba(13, 22, 38, 0.55);
+      --glass-border: rgba(255, 255, 255, 0.08);
+      --glass-highlight: rgba(255, 255, 255, 0.15);
+      --text-main: #f0f4f8;
+      --text-muted: #94a3b8;
+      --pastel-blue: #93c5fd;
+      --pastel-cyan: #67e8f9;
+      --success: #34d399;
+      --danger: #fb7185;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--bg-dark) url('https://images.unsplash.com/photo-1551244072-5d12893278ab?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80') no-repeat center center fixed;
+      background-size: cover;
+      color: var(--text-main);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    .glass {
+      background: var(--glass-bg);
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      border: 1px solid var(--glass-border);
+      border-radius: 24px;
+      box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+    }
+    .container { max-width: 1200px; margin: 0 auto; padding: 20px; width: 100%; }
+    section { margin-bottom: 60px; }
+    h1, h2, h3 {
+      font-family: 'Lexend', sans-serif;
+      color: var(--pastel-cyan);
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+    header {
+      position: sticky;
+      top: 15px;
+      z-index: 1000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 30px;
+      margin: 0 20px;
+      border-radius: 30px;
+    }
+    .logo {
+      font-family: 'Lexend', sans-serif;
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--text-main);
+      letter-spacing: 1px;
+      white-space: nowrap;
+    }
+    nav ul {
+      display: flex;
+      gap: 20px;
+      list-style: none;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    nav ul li a {
+      text-decoration: none;
+      color: var(--text-main);
+      font-weight: 500;
+      font-size: 0.95rem;
+      padding: 8px 16px;
+      border-radius: 20px;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    nav ul li a:hover { background: var(--glass-highlight); color: var(--pastel-cyan); }
+    nav ul li a.active-link { background: rgba(103, 232, 249, 0.12); color: var(--pastel-cyan); border: 1px solid rgba(103, 232, 249, 0.25); }
+    .cart-icon {
+      font-size: 1.4rem;
+      padding: 5px 12px !important;
+      background: rgba(103, 232, 249, 0.1);
+      border: 1px solid var(--pastel-cyan);
+      position: relative;
+      min-height: 40px;
+    }
+    .cart-badge {
+      position: absolute;
+      top: -6px;
+      right: -6px;
+      background: var(--pastel-blue);
+      color: #000;
+      font-size: 0.7rem;
+      font-weight: 800;
+      border-radius: 999px;
+      padding: 2px 6px;
+      min-width: 20px;
+      text-align: center;
+      display: none;
+    }
+    .btn-glass {
+      display: inline-block;
+      padding: 12px 28px;
+      background: transparent;
+      border: 1px solid var(--glass-highlight);
+      backdrop-filter: blur(5px);
+      color: var(--pastel-cyan);
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      text-align: center;
+    }
+    .btn-glass:hover { background: var(--glass-highlight); border-color: var(--pastel-cyan); color: #fff; transform: translateY(-2px); }
+    footer {
+      border-radius: 30px 30px 0 0;
+      padding: 40px 20px;
+      text-align: center;
+      margin-top: 60px;
+      border-bottom: none;
+    }
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      list-style: none;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+    .footer-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: 0.3s;
+    }
+    .footer-links a:hover { color: var(--pastel-cyan); }
+    @media (max-width: 768px) {
+      header { flex-direction: column; gap: 15px; border-radius: 18px; padding: 16px; }
+      nav ul { justify-content: center; gap: 10px; }
+      nav ul li a { font-size: 0.9rem; padding: 8px 12px; }
+    }
+
+body { padding-bottom: 50px; }
+.page-title { text-align: center; padding: 60px 20px; margin-bottom: 60px; }
+.page-title h1 { font-size: 3.5rem; margin-bottom: 10px; text-shadow: 0 4px 15px rgba(0,0,0,0.5); }
+.catalog-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; margin-bottom: 80px; }
+.product-card { padding: 30px; text-align: center; transition: 0.3s; position: relative; display: flex; flex-direction: column; justify-content: space-between; }
+.product-card:hover { transform: translateY(-8px); border-color: var(--pastel-cyan); }
+.product-img-box { width: 100%; height: 190px; background: rgba(255,255,255,0.05); border-radius: 15px; margin-bottom: 20px; overflow: hidden; display: flex; justify-content: center; align-items: center; font-size: 4rem; color: var(--pastel-blue); }
+.price-tag { font-family: 'Lexend'; font-size: 1.5rem; color: var(--text-main); font-weight: bold; margin: 15px 0; }
+.product-desc { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 25px; min-height: 80px; }
+.btn-cart { width: 100%; padding: 12px; background: rgba(103, 232, 249, 0.15); border: 1px solid var(--pastel-cyan); color: var(--pastel-cyan); border-radius: 20px; font-weight: 600; cursor: pointer; transition: 0.3s; display: flex; justify-content: center; align-items: center; gap: 10px; }
+.btn-cart:hover { background: var(--pastel-cyan); color: #000; }
+.modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 2000; justify-content: center; align-items: center; backdrop-filter: blur(8px); opacity: 0; transition: opacity 0.3s ease; }
+.modal-overlay.active { display: flex; opacity: 1; }
+.modal-content { background: var(--bg-dark); border: 1px solid var(--pastel-cyan); padding: 50px; border-radius: 20px; max-width: 600px; width: 90%; color: var(--text-main); position: relative; box-shadow: 0 0 40px rgba(103, 232, 249, 0.2); transform: translateY(20px); transition: transform 0.3s ease; }
+.modal-overlay.active .modal-content { transform: translateY(0); }
+.close-modal { position: absolute; top: 20px; right: 25px; font-size: 2rem; cursor: pointer; color: var(--pastel-cyan); border: none; background: none; transition: 0.3s; }
+.close-modal:hover { color: #fff; transform: rotate(90deg); }
+#toast { visibility: hidden; min-width: 250px; background-color: var(--success); color: #000; text-align: center; border-radius: 10px; padding: 16px; position: fixed; z-index: 3000; left: 50%; bottom: 30px; font-size: 1rem; transform: translateX(-50%); font-weight: bold; box-shadow: 0 5px 15px rgba(0,0,0,0.3); }
+#toast.show { visibility: visible; animation: fadein 0.5s, fadeout 0.5s 2.5s; }
+@keyframes fadein { from {bottom: 0; opacity: 0;} to {bottom: 30px; opacity: 1;} }
+@keyframes fadeout { from {bottom: 30px; opacity: 1;} to {bottom: 0; opacity: 0;} }
+.shop-info { padding: 60px; text-align: center; margin-bottom: 60px; }
+.shop-info p { max-width: 900px; margin: 0 auto 20px auto; font-size: 1.1rem; color: var(--text-main); text-align: justify; }
+.info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-top: 26px; text-align: left; }
+.info-card { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 18px; padding: 18px; }
+.info-card strong { display: block; color: var(--pastel-cyan); margin-bottom: 8px; }
+</style></head>
+<body>
+<header class="glass"><div class="logo">MARA BOTS</div><nav><ul><li><a href="index.html">INICIO</a></li>
+        <li><a href="objetivo.html">OBJETIVOS</a></li>
+        <li><a href="productos.html">PRODUCTOS</a></li>
+        <li><a href="tienda.html" class="active-link">TIENDA</a></li>
+        <li><a href="dudas.html">DUDAS</a></li>
+        <li><a href="carro.html" class="cart-icon" title="Ver Carrito">🛒<span class="cart-badge" id="cartBadge">0</span></a></li></ul></nav></header>
+<div class="container">
+  <div class="page-title glass" style="margin-top: 20px;"><h1>Catálogo de Equipos e Inversiones</h1><p style="color: var(--text-muted); font-size: 1.2rem;">Adquiere hardware de última generación o contrata servicios de suscripción (RaaS).</p><button class="btn-cart" style="width: auto; margin: 20px auto 0 auto; display: inline-block; padding: 10px 30px;" onclick="openModal('modal-envios')">Información de Envíos Internacionales</button></div>
+  <h2 style="text-align: center; margin-bottom: 40px; font-size: 2.5rem;">Tienda Oficial</h2>
+  <section class="catalog-grid">      <div class="product-card glass">
+        <div class="product-img-box"><img src="https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=900&q=80" alt="MARAiano (Unidad Base)" style="width:100%;height:100%;object-fit:cover;border-radius:15px;"></div>
+        <h3>MARAiano (Unidad Base)</h3>
+        <p class="product-desc">Robot recolector de superficie diseñado para ríos urbanos. Incluye batería estándar y control remoto de emergencia.</p>
+        <div class="price-tag">$12,500 USD</div>
+        <button class="btn-cart" onclick="addToCart('maraiano-base')"><span>🛒</span> Añadir al carrito</button>
+      </div>
+      <div class="product-card glass">
+        <div class="product-img-box"><img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80" alt="MARAande (Grado Oceánico)" style="width:100%;height:100%;object-fit:cover;border-radius:15px;"></div>
+        <h3>MARAande (Grado Oceánico)</h3>
+        <p class="product-desc">Estación robótica pesada para mares abiertos. Incluye paneles solares y compactadora hidráulica.</p>
+        <div class="price-tag">$55,000 USD</div>
+        <button class="btn-cart" onclick="addToCart('maraande-oceanico')"><span>🛒</span> Añadir al carrito</button>
+      </div>
+      <div class="product-card glass">
+        <div class="product-img-box"><img src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=900&q=80" alt="MARArino (Submarino)" style="width:100%;height:100%;object-fit:cover;border-radius:15px;"></div>
+        <h3>MARArino (Submarino)</h3>
+        <p class="product-desc">Vehículo subacuático para extracción de redes y chatarra en lecho marino. Incluye cable umbilical y sonar.</p>
+        <div class="price-tag">$85,000 USD</div>
+        <button class="btn-cart" onclick="addToCart('mararino-submarino')"><span>🛒</span> Añadir al carrito</button>
+      </div>
+      <div class="product-card glass">
+        <div class="product-img-box"><img src="https://images.unsplash.com/photo-1579820010410-c10411aaaa88?auto=format&fit=crop&w=900&q=80" alt="MARAaéreo (Dron Explorador)" style="width:100%;height:100%;object-fit:cover;border-radius:15px;"></div>
+        <h3>MARAaéreo (Dron Explorador)</h3>
+        <p class="product-desc">Unidad aérea de reconocimiento con cámara multiespectral para integrarse al enjambre recolector.</p>
+        <div class="price-tag">$4,200 USD</div>
+        <button class="btn-cart" onclick="addToCart('maraaereo-dron')"><span>🛒</span> Añadir al carrito</button>
+      </div>
+      <div class="product-card glass">
+        <div class="product-img-box"><img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=900&q=80" alt="Suscripción RaaS (Mensual)" style="width:100%;height:100%;object-fit:cover;border-radius:15px;"></div>
+        <h3>Suscripción RaaS (Mensual)</h3>
+        <p class="product-desc">Robot as a Service. Alquila una unidad MARAiano operativa sin comprar el equipo. Mantenimiento incluido.</p>
+        <div class="price-tag">$1,500 USD</div>
+        <button class="btn-cart" onclick="addToCart('raas-mensual')"><span>🛒</span> Añadir al carrito</button>
+      </div>
+      <div class="product-card glass">
+        <div class="product-img-box"><img src="https://images.unsplash.com/photo-1473448912268-2022ce9509d8?auto=format&fit=crop&w=900&q=80" alt="Estación Solar Flotante" style="width:100%;height:100%;object-fit:cover;border-radius:15px;"></div>
+        <h3>Estación Solar Flotante</h3>
+        <p class="product-desc">Boyas de carga de inducción solar. Permite a los robots recargarse en alta mar sin volver a puerto.</p>
+        <div class="price-tag">$25,000 USD</div>
+        <button class="btn-cart" onclick="addToCart('estacion-solar-flotante')"><span>🛒</span> Añadir al carrito</button>
+      </div>
+      <div class="product-card glass">
+        <div class="product-img-box"><img src="https://images.unsplash.com/photo-1518312386713-9b4d6d4b55c4?auto=format&fit=crop&w=900&q=80" alt="Kit de Sensores de Corrientes" style="width:100%;height:100%;object-fit:cover;border-radius:15px;"></div>
+        <h3>Kit de Sensores de Corrientes</h3>
+        <p class="product-desc">Conjunto de sondas para medir corrientes, temperatura y densidad de residuos en rutas críticas.</p>
+        <div class="price-tag">$9,800 USD</div>
+        <button class="btn-cart" onclick="addToCart('kit-corrientes')"><span>🛒</span> Añadir al carrito</button>
+      </div>
+      <div class="product-card glass">
+        <div class="product-img-box"><img src="https://images.unsplash.com/photo-1581092919535-7146e3d2f9b2?auto=format&fit=crop&w=900&q=80" alt="Mantenimiento Premium" style="width:100%;height:100%;object-fit:cover;border-radius:15px;"></div>
+        <h3>Mantenimiento Premium</h3>
+        <p class="product-desc">Servicio anual con revisión de motores, calibración de sensores y limpieza técnica completa.</p>
+        <div class="price-tag">$7,600 USD</div>
+        <button class="btn-cart" onclick="addToCart('mantenimiento-premium')"><span>🛒</span> Añadir al carrito</button>
+      </div>
+      <div class="product-card glass">
+        <div class="product-img-box"><img src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=900&q=80" alt="Cartucho de Filtrado Nano" style="width:100%;height:100%;object-fit:cover;border-radius:15px;"></div>
+        <h3>Cartucho de Filtrado Nano</h3>
+        <p class="product-desc">Cartuchos de reemplazo para la captación de microplásticos y sedimentos finos.</p>
+        <div class="price-tag">$3,200 USD</div>
+        <button class="btn-cart" onclick="addToCart('cartucho-nano')"><span>🛒</span> Añadir al carrito</button>
+      </div>
+      <div class="product-card glass">
+        <div class="product-img-box"><img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=80" alt="Software de Monitoreo Satelital" style="width:100%;height:100%;object-fit:cover;border-radius:15px;"></div>
+        <h3>Software de Monitoreo Satelital</h3>
+        <p class="product-desc">Plataforma web con mapas en vivo, alertas y reportes para supervisión de flota.</p>
+        <div class="price-tag">$22,000 USD</div>
+        <button class="btn-cart" onclick="addToCart('software-satelital')"><span>🛒</span> Añadir al carrito</button>
+      </div>
+      <div class="product-card glass">
+        <div class="product-img-box"><img src="https://images.unsplash.com/photo-1527430253228-e93688616381?auto=format&fit=crop&w=900&q=80" alt="Brazo Robótico de Reemplazo" style="width:100%;height:100%;object-fit:cover;border-radius:15px;"></div>
+        <h3>Brazo Robótico de Reemplazo</h3>
+        <p class="product-desc">Brazo articulado de recambio para unidades de extracción con alta resistencia a la corrosión.</p>
+        <div class="price-tag">$14,000 USD</div>
+        <button class="btn-cart" onclick="addToCart('brazo-repuesto')"><span>🛒</span> Añadir al carrito</button>
+      </div>
+      <div class="product-card glass">
+        <div class="product-img-box"><img src="https://images.unsplash.com/photo-1516321497487-e288fb19713f?auto=format&fit=crop&w=900&q=80" alt="Capacitación y Soporte Inicial" style="width:100%;height:100%;object-fit:cover;border-radius:15px;"></div>
+        <h3>Capacitación y Soporte Inicial</h3>
+        <p class="product-desc">Acompañamiento técnico, entrenamiento del personal y puesta en marcha guiada.</p>
+        <div class="price-tag">$6,500 USD</div>
+        <button class="btn-cart" onclick="addToCart('capacitacion-soporte')"><span>🛒</span> Añadir al carrito</button>
+      </div></section>
+  <section class="shop-info glass"><h2>Soporte Comercial y Escalabilidad</h2><p>La tienda está diseñada para crecer junto con tu operación. Puedes combinar robots, sensores, servicios de mantenimiento y software de monitoreo en una sola compra para tener trazabilidad completa desde el pedido hasta la puesta en marcha.</p><div class="info-grid"><div class="info-card"><strong>Empresas</strong>Paquetes diseñados para despliegues en puertos y municipios.</div><div class="info-card"><strong>Escuelas</strong>Opciones educativas con soporte de instalación y capacitación.</div><div class="info-card"><strong>Operación</strong>Atención técnica y seguimiento posterior a la entrega.</div></div></section>
+</div>
+<div id="modal-envios" class="modal-overlay"><div class="modal-content"><button class="close-modal" onclick="closeModal('modal-envios')">&times;</button><h2>Logística y Envíos Globales</h2><p style="margin-bottom: 15px;">Todos nuestros equipos son ensamblados en instalaciones certificadas y empacados en contenedores marítimos eco-amigables.</p><ul style="margin-left: 20px; line-height: 1.8;"><li>América: 15 - 25 días hábiles.</li><li>Europa: 20 - 30 días hábiles.</li><li>Asia y Oceanía: 30 - 45 días hábiles.</li></ul><p style="margin-top: 15px; color: var(--text-muted);">Los servicios RaaS (Suscripción mensual) incluyen el transporte de ida y vuelta de la máquina.</p><button class="btn-cart" style="margin-top: 20px; width: 150px;" onclick="closeModal('modal-envios')">Entendido</button></div></div>
+<div id="toast">Producto añadido al carrito</div>
+<footer class="glass container" style="margin-bottom: 20px; width: calc(100% - 40px);"><ul class="footer-links"><li><a href="index.html">INICIO</a></li><li><a href="objetivo.html">OBJETIVOS</a></li><li><a href="productos.html">PRODUCTOS</a></li><li><a href="tienda.html">TIENDA</a></li><li><a href="dudas.html">DUDAS</a></li></ul><p style="color: var(--text-muted); font-size: 0.9rem;">&copy; 2026 MARA BOTS. Soluciones de pago seguro.</p></footer>
+<script>
+const PRODUCT_CATALOG = {"maraiano-base": {"id": "maraiano-base", "name": "MARAiano (Unidad Base)", "price": 12500, "desc": "Robot recolector de superficie diseñado para ríos urbanos. Incluye batería estándar y control remoto de emergencia.", "image": "https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=900&q=80"}, "maraande-oceanico": {"id": "maraande-oceanico", "name": "MARAande (Grado Oceánico)", "price": 55000, "desc": "Estación robótica pesada para mares abiertos. Incluye paneles solares y compactadora hidráulica.", "image": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80"}, "mararino-submarino": {"id": "mararino-submarino", "name": "MARArino (Submarino)", "price": 85000, "desc": "Vehículo subacuático para extracción de redes y chatarra en lecho marino. Incluye cable umbilical y sonar.", "image": "https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=900&q=80"}, "maraaereo-dron": {"id": "maraaereo-dron", "name": "MARAaéreo (Dron Explorador)", "price": 4200, "desc": "Unidad aérea de reconocimiento con cámara multiespectral para integrarse al enjambre recolector.", "image": "https://images.unsplash.com/photo-1579820010410-c10411aaaa88?auto=format&fit=crop&w=900&q=80"}, "raas-mensual": {"id": "raas-mensual", "name": "Suscripción RaaS (Mensual)", "price": 1500, "desc": "Robot as a Service. Alquila una unidad MARAiano operativa sin comprar el equipo. Mantenimiento incluido.", "image": "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=900&q=80"}, "estacion-solar-flotante": {"id": "estacion-solar-flotante", "name": "Estación Solar Flotante", "price": 25000, "desc": "Boyas de carga de inducción solar. Permite a los robots recargarse en alta mar sin volver a puerto.", "image": "https://images.unsplash.com/photo-1473448912268-2022ce9509d8?auto=format&fit=crop&w=900&q=80"}, "kit-corrientes": {"id": "kit-corrientes", "name": "Kit de Sensores de Corrientes", "price": 9800, "desc": "Conjunto de sondas para medir corrientes, temperatura y densidad de residuos en rutas críticas.", "image": "https://images.unsplash.com/photo-1518312386713-9b4d6d4b55c4?auto=format&fit=crop&w=900&q=80"}, "mantenimiento-premium": {"id": "mantenimiento-premium", "name": "Mantenimiento Premium", "price": 7600, "desc": "Servicio anual con revisión de motores, calibración de sensores y limpieza técnica completa.", "image": "https://images.unsplash.com/photo-1581092919535-7146e3d2f9b2?auto=format&fit=crop&w=900&q=80"}, "cartucho-nano": {"id": "cartucho-nano", "name": "Cartucho de Filtrado Nano", "price": 3200, "desc": "Cartuchos de reemplazo para la captación de microplásticos y sedimentos finos.", "image": "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=900&q=80"}, "software-satelital": {"id": "software-satelital", "name": "Software de Monitoreo Satelital", "price": 22000, "desc": "Plataforma web con mapas en vivo, alertas y reportes para supervisión de flota.", "image": "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=80"}, "brazo-repuesto": {"id": "brazo-repuesto", "name": "Brazo Robótico de Reemplazo", "price": 14000, "desc": "Brazo articulado de recambio para unidades de extracción con alta resistencia a la corrosión.", "image": "https://images.unsplash.com/photo-1527430253228-e93688616381?auto=format&fit=crop&w=900&q=80"}, "capacitacion-soporte": {"id": "capacitacion-soporte", "name": "Capacitación y Soporte Inicial", "price": 6500, "desc": "Acompañamiento técnico, entrenamiento del personal y puesta en marcha guiada.", "image": "https://images.unsplash.com/photo-1516321497487-e288fb19713f?auto=format&fit=crop&w=900&q=80"}};
+function addToCart(itemId) {
+  const product = PRODUCT_CATALOG[itemId];
+  if (!product) return;
+  const cart = getCart();
+  const existing = cart.find(item => item.id === product.id);
+  if (existing) { existing.qty += 1; } else { cart.push({ id: product.id, name: product.name, price: product.price, desc: product.desc, image: product.image, qty: 1 }); }
+  saveCart(cart);
+  showToast(product.name + ' añadido al carrito.');
+}
+function showToast(message) {
+  const toast = document.getElementById('toast');
+  if (!toast) return;
+  toast.textContent = message;
+  toast.className = 'show';
+  clearTimeout(window.__toastTimer);
+  window.__toastTimer = setTimeout(() => { toast.className = ''; }, 3000);
+}
+
+    const CART_KEY = 'mara_cart';
+    function getCart() {
+      try {
+        const raw = localStorage.getItem(CART_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (error) {
+        console.warn('No se pudo leer el carrito:', error);
+        return [];
+      }
+    }
+    function saveCart(cart) {
+      localStorage.setItem(CART_KEY, JSON.stringify(cart));
+      updateCartBadge();
+    }
+    function getCartCount() {
+      return getCart().reduce((sum, item) => sum + (Number(item.qty) || 0), 0);
+    }
+    function updateCartBadge() {
+      const badge = document.getElementById('cartBadge');
+      if (!badge) return;
+      const count = getCartCount();
+      badge.textContent = count;
+      badge.style.display = count > 0 ? 'inline-flex' : 'none';
+    }
+    document.addEventListener('DOMContentLoaded', updateCartBadge);
+    window.addEventListener('storage', updateCartBadge);
+    function openModal(id) {
+      const overlay = document.getElementById(id);
+      if (!overlay) return;
+      overlay.style.display = 'flex';
+      requestAnimationFrame(() => overlay.classList.add('active'));
+    }
+    function closeModal(id) {
+      const overlay = document.getElementById(id);
+      if (!overlay) return;
+      overlay.classList.remove('active');
+      setTimeout(() => { overlay.style.display = 'none'; }, 300);
+    }
+    window.addEventListener('click', function(event) {
+      if (event.target && event.target.classList && event.target.classList.contains('modal-overlay')) {
+        event.target.classList.remove('active');
+        setTimeout(() => { event.target.style.display = 'none'; }, 300);
+      }
+    });
+
+</script></body></html>

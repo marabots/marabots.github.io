@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>MARA BOTS | Dudas</title>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;600;800&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+    :root {
+      --bg-dark: #070b14;
+      --glass-bg: rgba(13, 22, 38, 0.55);
+      --glass-border: rgba(255, 255, 255, 0.08);
+      --glass-highlight: rgba(255, 255, 255, 0.15);
+      --text-main: #f0f4f8;
+      --text-muted: #94a3b8;
+      --pastel-blue: #93c5fd;
+      --pastel-cyan: #67e8f9;
+      --success: #34d399;
+      --danger: #fb7185;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--bg-dark) url('https://images.unsplash.com/photo-1551244072-5d12893278ab?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80') no-repeat center center fixed;
+      background-size: cover;
+      color: var(--text-main);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    .glass {
+      background: var(--glass-bg);
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      border: 1px solid var(--glass-border);
+      border-radius: 24px;
+      box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+    }
+    .container { max-width: 1200px; margin: 0 auto; padding: 20px; width: 100%; }
+    section { margin-bottom: 60px; }
+    h1, h2, h3 {
+      font-family: 'Lexend', sans-serif;
+      color: var(--pastel-cyan);
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+    header {
+      position: sticky;
+      top: 15px;
+      z-index: 1000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 30px;
+      margin: 0 20px;
+      border-radius: 30px;
+    }
+    .logo {
+      font-family: 'Lexend', sans-serif;
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--text-main);
+      letter-spacing: 1px;
+      white-space: nowrap;
+    }
+    nav ul {
+      display: flex;
+      gap: 20px;
+      list-style: none;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    nav ul li a {
+      text-decoration: none;
+      color: var(--text-main);
+      font-weight: 500;
+      font-size: 0.95rem;
+      padding: 8px 16px;
+      border-radius: 20px;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    nav ul li a:hover { background: var(--glass-highlight); color: var(--pastel-cyan); }
+    nav ul li a.active-link { background: rgba(103, 232, 249, 0.12); color: var(--pastel-cyan); border: 1px solid rgba(103, 232, 249, 0.25); }
+    .cart-icon {
+      font-size: 1.4rem;
+      padding: 5px 12px !important;
+      background: rgba(103, 232, 249, 0.1);
+      border: 1px solid var(--pastel-cyan);
+      position: relative;
+      min-height: 40px;
+    }
+    .cart-badge {
+      position: absolute;
+      top: -6px;
+      right: -6px;
+      background: var(--pastel-blue);
+      color: #000;
+      font-size: 0.7rem;
+      font-weight: 800;
+      border-radius: 999px;
+      padding: 2px 6px;
+      min-width: 20px;
+      text-align: center;
+      display: none;
+    }
+    .btn-glass {
+      display: inline-block;
+      padding: 12px 28px;
+      background: transparent;
+      border: 1px solid var(--glass-highlight);
+      backdrop-filter: blur(5px);
+      color: var(--pastel-cyan);
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      text-align: center;
+    }
+    .btn-glass:hover { background: var(--glass-highlight); border-color: var(--pastel-cyan); color: #fff; transform: translateY(-2px); }
+    footer {
+      border-radius: 30px 30px 0 0;
+      padding: 40px 20px;
+      text-align: center;
+      margin-top: 60px;
+      border-bottom: none;
+    }
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      list-style: none;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+    .footer-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: 0.3s;
+    }
+    .footer-links a:hover { color: var(--pastel-cyan); }
+    @media (max-width: 768px) {
+      header { flex-direction: column; gap: 15px; border-radius: 18px; padding: 16px; }
+      nav ul { justify-content: center; gap: 10px; }
+      nav ul li a { font-size: 0.9rem; padding: 8px 12px; }
+    }
+
+.page-title { text-align: center; padding: 60px 20px 30px; margin-bottom: 20px; }
+.page-title h1 { font-size: 3.3rem; margin-bottom: 10px; text-shadow: 0 4px 15px rgba(0,0,0,0.5); }
+.grid-dudas { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 30px; margin-bottom: 60px; }
+.duda-card { padding: 42px 44px; display: flex; flex-direction: column; justify-content: space-between; }
+.duda-card p { color: var(--text-main); text-align: justify; margin-bottom: 16px; }
+.faq-list { list-style: none; margin-top: 10px; display: flex; flex-direction: column; gap: 14px; }
+.faq-list li { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 18px; text-align: justify; }
+.faq-list strong { display:block; color: var(--pastel-cyan); margin-bottom: 8px; }
+.contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-top: 20px; }
+.contact-chip { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 18px; padding: 18px; text-align: left; }
+.contact-chip strong { color: var(--pastel-cyan); display: block; margin-bottom: 6px; }
+.contact-card { padding: 42px 44px; display: flex; gap: 30px; align-items: center; }
+.contact-card .copy { flex: 1; min-width: 280px; }
+.contact-card img { width: 100%; max-width: 320px; border-radius: 18px; object-fit: cover; min-height: 210px; border: 1px solid rgba(255,255,255,0.08); }
+</style></head>
+<body>
+<header class="glass"><div class="logo">MARA BOTS</div><nav><ul><li><a href="index.html">INICIO</a></li>
+        <li><a href="objetivo.html">OBJETIVOS</a></li>
+        <li><a href="productos.html">PRODUCTOS</a></li>
+        <li><a href="tienda.html">TIENDA</a></li>
+        <li><a href="dudas.html" class="active-link">DUDAS</a></li>
+        <li><a href="carro.html" class="cart-icon" title="Ver Carrito">🛒<span class="cart-badge" id="cartBadge">0</span></a></li></ul></nav></header>
+<div class="container">
+  <div class="page-title glass" style="margin-top: 20px;"><h1>Centro de Dudas</h1><p style="color: var(--text-muted); font-size: 1.15rem;">Respuestas claras para navegar la plataforma sin fricción.</p></div>
+  <section class="grid-dudas">
+    <div class="duda-card glass">
+      <div>
+        <h2>Preguntas frecuentes</h2>
+        <ul class="faq-list">
+          <li><strong>¿Cómo agrego productos al carrito?</strong>Entra a la Tienda y presiona “Añadir al carrito” en el artículo deseado.</li>
+          <li><strong>¿El carrito se actualiza solo?</strong>Sí, cada cambio se guarda y se refleja en tiempo real en la página del carrito.</li>
+          <li><strong>¿Puedo revisar el total antes de pagar?</strong>El total aparece automáticamente en el resumen final con cada ajuste de cantidad.</li>
+        </ul>
+      </div>
+      <div style="margin-top: 20px;"><a href="tienda.html" class="btn-glass">Ir a Tienda</a></div>
+    </div>
+    <div class="duda-card glass">
+      <div>
+        <h2>Soporte y contacto</h2>
+        <p>Nuestro equipo de atención trabaja con el mismo estilo visual y la misma estructura de navegación para que la experiencia sea uniforme en toda la plataforma.</p>
+        <p>Si necesitas orientación sobre productos, pedidos o funcionalidades, aquí tienes los canales internos de referencia:</p>
+        <div class="contact-grid">
+          <div class="contact-chip"><strong>Correo</strong>soporte@mara-bots.example</div>
+          <div class="contact-chip"><strong>Horario</strong>Lunes a viernes, 8:00 a 18:00</div>
+          <div class="contact-chip"><strong>Respuesta</strong>Atención prioritaria para pedidos activos</div>
+        </div>
+      </div>
+      <div style="margin-top: 20px;"><a href="carro.html" class="btn-glass">Ver Carrito</a></div>
+    </div>
+  </section>
+  <section class="contact-card glass">
+    <div class="copy">
+      <h2>Información adicional</h2>
+      <p>Si algo no aparece como esperas, vuelve a cargar la Tienda para sincronizar el carrito. Todo el contenido fue alineado para mantener márgenes, tarjetas y encabezados uniformes en toda la interfaz.</p>
+    </div>
+    <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=80" alt="Soporte MARA">
+  </section>
+</div>
+<footer class="glass container" style="margin-bottom: 20px; width: calc(100% - 40px);"><ul class="footer-links"><li><a href="index.html">INICIO</a></li><li><a href="objetivo.html">OBJETIVOS</a></li><li><a href="productos.html">PRODUCTOS</a></li><li><a href="tienda.html">TIENDA</a></li><li><a href="dudas.html">DUDAS</a></li></ul><p style="color: var(--text-muted); font-size: 0.9rem;">&copy; 2026 MARA BOTS. Soporte y dudas de navegación.</p></footer>
+<script>
+    const CART_KEY = 'mara_cart';
+    function getCart() {
+      try {
+        const raw = localStorage.getItem(CART_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (error) {
+        console.warn('No se pudo leer el carrito:', error);
+        return [];
+      }
+    }
+    function saveCart(cart) {
+      localStorage.setItem(CART_KEY, JSON.stringify(cart));
+      updateCartBadge();
+    }
+    function getCartCount() {
+      return getCart().reduce((sum, item) => sum + (Number(item.qty) || 0), 0);
+    }
+    function updateCartBadge() {
+      const badge = document.getElementById('cartBadge');
+      if (!badge) return;
+      const count = getCartCount();
+      badge.textContent = count;
+      badge.style.display = count > 0 ? 'inline-flex' : 'none';
+    }
+    document.addEventListener('DOMContentLoaded', updateCartBadge);
+    window.addEventListener('storage', updateCartBadge);
+    function openModal(id) {
+      const overlay = document.getElementById(id);
+      if (!overlay) return;
+      overlay.style.display = 'flex';
+      requestAnimationFrame(() => overlay.classList.add('active'));
+    }
+    function closeModal(id) {
+      const overlay = document.getElementById(id);
+      if (!overlay) return;
+      overlay.classList.remove('active');
+      setTimeout(() => { overlay.style.display = 'none'; }, 300);
+    }
+    window.addEventListener('click', function(event) {
+      if (event.target && event.target.classList && event.target.classList.contains('modal-overlay')) {
+        event.target.classList.remove('active');
+        setTimeout(() => { event.target.style.display = 'none'; }, 300);
+      }
+    });
+</script>
+</body></html>

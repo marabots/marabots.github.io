@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MARA BOTS | Inicio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;600;800&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #070b14;
+      --glass-bg: rgba(13, 22, 38, 0.55);
+      --glass-border: rgba(255, 255, 255, 0.08);
+      --glass-highlight: rgba(255, 255, 255, 0.15);
+      --text-main: #f0f4f8;
+      --text-muted: #94a3b8;
+      --pastel-blue: #93c5fd;
+      --pastel-cyan: #67e8f9;
+      --success: #34d399;
+      --danger: #fb7185;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--bg-dark) url('https://images.unsplash.com/photo-1551244072-5d12893278ab?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80') no-repeat center center fixed;
+      background-size: cover;
+      color: var(--text-main);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    .glass {
+      background: var(--glass-bg);
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      border: 1px solid var(--glass-border);
+      border-radius: 24px;
+      box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+    }
+    .container { max-width: 1200px; margin: 0 auto; padding: 20px; width: 100%; }
+    section { margin-bottom: 60px; }
+    h1, h2, h3 {
+      font-family: 'Lexend', sans-serif;
+      color: var(--pastel-cyan);
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+    header {
+      position: sticky;
+      top: 15px;
+      z-index: 1000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 30px;
+      margin: 0 20px;
+      border-radius: 30px;
+    }
+    .logo {
+      font-family: 'Lexend', sans-serif;
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--text-main);
+      letter-spacing: 1px;
+      white-space: nowrap;
+    }
+    nav ul {
+      display: flex;
+      gap: 20px;
+      list-style: none;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    nav ul li a {
+      text-decoration: none;
+      color: var(--text-main);
+      font-weight: 500;
+      font-size: 0.95rem;
+      padding: 8px 16px;
+      border-radius: 20px;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    nav ul li a:hover { background: var(--glass-highlight); color: var(--pastel-cyan); }
+    nav ul li a.active-link { background: rgba(103, 232, 249, 0.12); color: var(--pastel-cyan); border: 1px solid rgba(103, 232, 249, 0.25); }
+    .cart-icon {
+      font-size: 1.4rem;
+      padding: 5px 12px !important;
+      background: rgba(103, 232, 249, 0.1);
+      border: 1px solid var(--pastel-cyan);
+      position: relative;
+      min-height: 40px;
+    }
+    .cart-badge {
+      position: absolute;
+      top: -6px;
+      right: -6px;
+      background: var(--pastel-blue);
+      color: #000;
+      font-size: 0.7rem;
+      font-weight: 800;
+      border-radius: 999px;
+      padding: 2px 6px;
+      min-width: 20px;
+      text-align: center;
+      display: none;
+    }
+    .btn-glass {
+      display: inline-block;
+      padding: 12px 28px;
+      background: transparent;
+      border: 1px solid var(--glass-highlight);
+      backdrop-filter: blur(5px);
+      color: var(--pastel-cyan);
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      text-align: center;
+    }
+    .btn-glass:hover { background: var(--glass-highlight); border-color: var(--pastel-cyan); color: #fff; transform: translateY(-2px); }
+    footer {
+      border-radius: 30px 30px 0 0;
+      padding: 40px 20px;
+      text-align: center;
+      margin-top: 60px;
+      border-bottom: none;
+    }
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      list-style: none;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+    .footer-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: 0.3s;
+    }
+    .footer-links a:hover { color: var(--pastel-cyan); }
+    @media (max-width: 768px) {
+      header { flex-direction: column; gap: 15px; border-radius: 18px; padding: 16px; }
+      nav ul { justify-content: center; gap: 10px; }
+      nav ul li a { font-size: 0.9rem; padding: 8px 12px; }
+    }
+
+    .hero {
+      min-height: 70vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      text-align: center;
+      padding: 40px 20px;
+    }
+    .hero h1 {
+      font-size: 4rem;
+      margin-bottom: 15px;
+      text-shadow: 0 4px 15px rgba(0,0,0,0.5);
+      color: var(--text-main);
+    }
+    .hero h1 span { color: var(--pastel-cyan); }
+    .hero p {
+      font-size: 1.15rem;
+      max-width: 900px;
+      margin: 0 auto 30px auto;
+      color: var(--text-muted);
+      text-align: center;
+    }
+    .feature-card {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 40px;
+      padding: 50px;
+      align-items: center;
+      margin-bottom: 50px;
+    }
+    .feature-text { flex: 1; min-width: 300px; }
+    .feature-text p {
+      margin-bottom: 15px;
+      text-align: justify;
+      color: var(--text-main);
+      font-size: 1.05rem;
+    }
+    .feature-image {
+      flex: 1;
+      min-width: 300px;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
+    .feature-image img {
+      width: 100%;
+      height: auto;
+      display: block;
+      filter: brightness(0.88);
+      transition: transform 0.5s;
+    }
+    .feature-image:hover img { transform: scale(1.05); }
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.8);
+      z-index: 2000;
+      justify-content: center;
+      align-items: center;
+      backdrop-filter: blur(8px);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    .modal-overlay.active { display: flex; opacity: 1; }
+    .modal-content {
+      background: var(--bg-dark);
+      border: 1px solid var(--pastel-cyan);
+      padding: 50px;
+      border-radius: 20px;
+      max-width: 800px;
+      width: 90%;
+      color: var(--text-main);
+      position: relative;
+      box-shadow: 0 0 40px rgba(103, 232, 249, 0.2);
+      transform: translateY(20px);
+      transition: transform 0.3s ease;
+    }
+    .modal-overlay.active .modal-content { transform: translateY(0); }
+    .close-modal {
+      position: absolute;
+      top: 20px;
+      right: 25px;
+      font-size: 2rem;
+      cursor: pointer;
+      color: var(--pastel-cyan);
+      border: none;
+      background: none;
+      transition: 0.3s;
+    }
+    .close-modal:hover { color: #fff; transform: rotate(90deg); }
+    .extra-card {
+      padding: 42px 50px;
+      display: flex;
+      gap: 40px;
+      align-items: center;
+      margin-bottom: 50px;
+    }
+    .extra-card .extra-copy { flex: 1; min-width: 280px; }
+    .extra-card .extra-copy p { margin-bottom: 15px; text-align: justify; }
+    .pill-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
+    .pill {
+      padding: 16px 18px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.07);
+      color: var(--text-main);
+    }
+    .pill strong { color: var(--pastel-cyan); display: block; margin-bottom: 6px; }
+  </style>
+</head>
+<body>
+  <header class="glass">
+    <div class="logo">MARA BOTS</div>
+    <nav><ul><li><a href="index.html" class="active-link">INICIO</a></li>
+        <li><a href="objetivo.html">OBJETIVOS</a></li>
+        <li><a href="productos.html">PRODUCTOS</a></li>
+        <li><a href="tienda.html">TIENDA</a></li>
+        <li><a href="dudas.html">DUDAS</a></li>
+        <li><a href="carro.html" class="cart-icon" title="Ver Carrito">🛒<span class="cart-badge" id="cartBadge">0</span></a></li></ul></nav>
+  </header>
+
+  <div class="container">
+    <section class="hero glass" style="margin-top: 20px;">
+      <h1>Navegamos el futuro,<br><span>Limpiamos el presente.</span></h1>
+      <p>Alineados con el Objetivo de Desarrollo Sostenible (ODS) 14: Vida Submarina, nuestra misión es conservar y utilizar de manera sustentable los océanos, los mares y los recursos marinos. A través de la robótica, prevenimos y reducimos la contaminación marina producida por actividades terrestres, garantizando un ecosistema saludable para las futuras generaciones.</p>
+      <div>
+        <a href="tienda.html" class="btn-glass">Ver Nuestros Productos</a>
+        <button onclick="openModal('modal-ods')" class="btn-glass" style="margin-left: 15px;">Saber más del ODS 14</button>
+      </div>
+    </section>
+
+    <section class="feature-card glass">
+      <div class="feature-text">
+        <h2>Sobre Nosotros y Nuestra Historia</h2>
+        <p>MARA BOTS nació de una crisis evidente: nuestros cuerpos de agua se están asfixiando. Lo que comenzó como un proyecto de investigación universitaria sobre dinámica de fluidos y contaminación por microplásticos, rápidamente evolucionó hacia una empresa de ingeniería robótica aplicada.</p>
+        <p>Nuestro equipo está compuesto por ingenieros mecatrónicos, biólogos marinos y especialistas en ciencias de datos. Juntos, hemos desarrollado algoritmos de reconocimiento visual que permiten a nuestros robots diferenciar entre fauna marina (como peces o tortugas) y desechos sólidos (PET, redes fantasma, metales pesados).</p>
+        <p>No solo fabricamos máquinas; diseñamos soluciones integrales de monitoreo. A través de nuestra plataforma web conectada por satélite, instituciones globales pueden observar métricas precisas sobre el impacto de la limpieza en tiempo real.</p>
+        <button onclick="openModal('modal-equipo')" class="btn-glass" style="margin-top: 15px;">Conoce al Equipo Fundador</button>
+      </div>
+      <div class="feature-image">
+        <img src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Océano tecnológico">
+      </div>
+    </section>
+
+    <section class="feature-card glass" style="flex-direction: row-reverse;">
+      <div class="feature-text">
+        <h2>Transparencia e Impacto Real</h2>
+        <p>Creemos en los datos abiertos. Todos los polímeros y metales extraídos por nuestros MARA BOTS son transportados a plantas de reciclaje certificadas, promoviendo una economía verdaderamente circular.</p>
+        <p>Trabajamos activamente con gobiernos locales para desplegar flotas en ríos críticos antes de que los desechos desembocen en el mar, cortando el problema de raíz.</p>
+        <button onclick="openModal('modal-impacto')" class="btn-glass">Ver Reporte de Transparencia</button>
+      </div>
+      <div class="feature-image">
+        <img src="https://ciclovivo.com.br/wp-content/uploads/2021/06/robo-plastico-razer-clearbot-9.jpg" alt="Robot limpiando">
+      </div>
+    </section>
+
+    <section class="extra-card glass">
+      <div class="extra-copy">
+        <h2>Conoce al Equipo Fundador</h2>
+        <p>Este grupo dirige la visión, el diseño y la estrategia operativa de MARA BOTS con una estructura de trabajo completamente interdisciplinaria.</p>
+        <div class="pill-list">
+          <div class="pill"><strong>Carlos</strong>Director General de Operaciones Oceánicas.</div>
+          <div class="pill"><strong>Maximiliano</strong>Jefe de Robótica Modular y Ensamble.</div>
+          <div class="pill"><strong>Danna</strong>Coordinadora de Innovación y Experiencia de Usuario.</div>
+          <div class="pill"><strong>Julieta</strong>Líder de Análisis de Datos Marinos.</div>
+          <div class="pill"><strong>Ariana</strong>Responsable de Alianzas, Difusión y Comunidad.</div>
+        </div>
+      </div>
+      <div class="feature-image">
+        <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Equipo fundador">
+      </div>
+    </section>
+  </div>
+
+  <div id="modal-ods" class="modal-overlay">
+    <div class="modal-content">
+      <button class="close-modal" onclick="closeModal('modal-ods')">&times;</button>
+      <h2>El Objetivo de Desarrollo Sostenible 14</h2>
+      <p style="margin-bottom: 15px; color: var(--text-muted);">Los océanos cubren la mayor parte de la superficie de la Tierra, contienen la mayor reserva de agua del planeta y sostienen una gran diversidad de vida.</p>
+      <p style="text-align: justify; margin-bottom: 15px;">MARA BOTS contribuye específicamente a la Meta 14.1: prevenir y reducir significativamente la contaminación marina de todo tipo, en particular la producida por actividades terrestres.</p>
+      <button class="btn-glass" onclick="closeModal('modal-ods')">Entendido</button>
+    </div>
+  </div>
+
+  <div id="modal-equipo" class="modal-overlay">
+    <div class="modal-content">
+      <button class="close-modal" onclick="closeModal('modal-equipo')">&times;</button>
+      <h2>Conozca al Equipo Fundador</h2>
+      <p style="margin-bottom: 15px;">En MARA BOTS operamos bajo la premisa de la colaboración interdisciplinaria:</p>
+      <ul style="list-style-type: square; margin-left: 20px; margin-bottom: 20px; line-height: 1.8;">
+        <li><strong>Carlos:</strong> Director General de Operaciones Oceánicas.</li>
+        <li><strong>Maximiliano:</strong> Jefe de Robótica Modular y Ensamble.</li>
+        <li><strong>Danna:</strong> Coordinadora de Innovación y Experiencia de Usuario.</li>
+        <li><strong>Julieta:</strong> Líder de Análisis de Datos Marinos.</li>
+        <li><strong>Ariana:</strong> Responsable de Alianzas, Difusión y Comunidad.</li>
+      </ul>
+      <p>Nuestro centro de operaciones está ubicado en instalaciones portuarias alimentadas por energía 100% renovable.</p>
+      <button class="btn-glass" onclick="closeModal('modal-equipo')">Cerrar</button>
+    </div>
+  </div>
+
+  <div id="modal-impacto" class="modal-overlay">
+    <div class="modal-content">
+      <button class="close-modal" onclick="closeModal('modal-impacto')">&times;</button>
+      <h2>Reporte de Transparencia 2025-2026</h2>
+      <p>Hasta la fecha hemos logrado hitos significativos gracias a nuestras flotas piloto:</p>
+      <ul style="margin-left: 20px; margin-bottom: 20px; line-height: 1.8; color: var(--pastel-blue);">
+        <li>+1,200 toneladas de plástico interceptado.</li>
+        <li>250 km de ecosistemas de arrecifes limpiados.</li>
+        <li>Cero incidentes con la fauna local gracias a los sistemas de evasión sónica.</li>
+      </ul>
+      <button class="btn-glass" onclick="closeModal('modal-impacto')">Cerrar</button>
+    </div>
+  </div>
+
+  <footer class="glass container" style="margin-bottom: 20px; width: calc(100% - 40px);">
+    <ul class="footer-links"><li><a href="index.html">INICIO</a></li><li><a href="objetivo.html">OBJETIVOS</a></li><li><a href="productos.html">PRODUCTOS</a></li><li><a href="tienda.html">TIENDA</a></li><li><a href="dudas.html">DUDAS</a></li></ul>
+    <p style="color: var(--text-muted); font-size: 0.9rem;">&copy; 2026 MARA BOTS. Todos los derechos reservados.</p>
+  </footer>
+
+  <script>
+    const CART_KEY = 'mara_cart';
+    function getCart() {
+      try {
+        const raw = localStorage.getItem(CART_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (error) {
+        console.warn('No se pudo leer el carrito:', error);
+        return [];
+      }
+    }
+    function saveCart(cart) {
+      localStorage.setItem(CART_KEY, JSON.stringify(cart));
+      updateCartBadge();
+    }
+    function getCartCount() {
+      return getCart().reduce((sum, item) => sum + (Number(item.qty) || 0), 0);
+    }
+    function updateCartBadge() {
+      const badge = document.getElementById('cartBadge');
+      if (!badge) return;
+      const count = getCartCount();
+      badge.textContent = count;
+      badge.style.display = count > 0 ? 'inline-flex' : 'none';
+    }
+    document.addEventListener('DOMContentLoaded', updateCartBadge);
+    window.addEventListener('storage', updateCartBadge);
+    function openModal(id) {
+      const overlay = document.getElementById(id);
+      if (!overlay) return;
+      overlay.style.display = 'flex';
+      requestAnimationFrame(() => overlay.classList.add('active'));
+    }
+    function closeModal(id) {
+      const overlay = document.getElementById(id);
+      if (!overlay) return;
+      overlay.classList.remove('active');
+      setTimeout(() => { overlay.style.display = 'none'; }, 300);
+    }
+    window.addEventListener('click', function(event) {
+      if (event.target && event.target.classList && event.target.classList.contains('modal-overlay')) {
+        event.target.classList.remove('active');
+        setTimeout(() => { event.target.style.display = 'none'; }, 300);
+      }
+    });
+</script>
+</body>
+</html>
+

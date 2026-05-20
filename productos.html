@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MARA BOTS | Productos</title>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;600;800&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+    :root {
+      --bg-dark: #070b14;
+      --glass-bg: rgba(13, 22, 38, 0.55);
+      --glass-border: rgba(255, 255, 255, 0.08);
+      --glass-highlight: rgba(255, 255, 255, 0.15);
+      --text-main: #f0f4f8;
+      --text-muted: #94a3b8;
+      --pastel-blue: #93c5fd;
+      --pastel-cyan: #67e8f9;
+      --success: #34d399;
+      --danger: #fb7185;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--bg-dark) url('https://images.unsplash.com/photo-1551244072-5d12893278ab?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80') no-repeat center center fixed;
+      background-size: cover;
+      color: var(--text-main);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    .glass {
+      background: var(--glass-bg);
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      border: 1px solid var(--glass-border);
+      border-radius: 24px;
+      box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+    }
+    .container { max-width: 1200px; margin: 0 auto; padding: 20px; width: 100%; }
+    section { margin-bottom: 60px; }
+    h1, h2, h3 {
+      font-family: 'Lexend', sans-serif;
+      color: var(--pastel-cyan);
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+    header {
+      position: sticky;
+      top: 15px;
+      z-index: 1000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 30px;
+      margin: 0 20px;
+      border-radius: 30px;
+    }
+    .logo {
+      font-family: 'Lexend', sans-serif;
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--text-main);
+      letter-spacing: 1px;
+      white-space: nowrap;
+    }
+    nav ul {
+      display: flex;
+      gap: 20px;
+      list-style: none;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    nav ul li a {
+      text-decoration: none;
+      color: var(--text-main);
+      font-weight: 500;
+      font-size: 0.95rem;
+      padding: 8px 16px;
+      border-radius: 20px;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    nav ul li a:hover { background: var(--glass-highlight); color: var(--pastel-cyan); }
+    nav ul li a.active-link { background: rgba(103, 232, 249, 0.12); color: var(--pastel-cyan); border: 1px solid rgba(103, 232, 249, 0.25); }
+    .cart-icon {
+      font-size: 1.4rem;
+      padding: 5px 12px !important;
+      background: rgba(103, 232, 249, 0.1);
+      border: 1px solid var(--pastel-cyan);
+      position: relative;
+      min-height: 40px;
+    }
+    .cart-badge {
+      position: absolute;
+      top: -6px;
+      right: -6px;
+      background: var(--pastel-blue);
+      color: #000;
+      font-size: 0.7rem;
+      font-weight: 800;
+      border-radius: 999px;
+      padding: 2px 6px;
+      min-width: 20px;
+      text-align: center;
+      display: none;
+    }
+    .btn-glass {
+      display: inline-block;
+      padding: 12px 28px;
+      background: transparent;
+      border: 1px solid var(--glass-highlight);
+      backdrop-filter: blur(5px);
+      color: var(--pastel-cyan);
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      text-align: center;
+    }
+    .btn-glass:hover { background: var(--glass-highlight); border-color: var(--pastel-cyan); color: #fff; transform: translateY(-2px); }
+    footer {
+      border-radius: 30px 30px 0 0;
+      padding: 40px 20px;
+      text-align: center;
+      margin-top: 60px;
+      border-bottom: none;
+    }
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      list-style: none;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+    .footer-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: 0.3s;
+    }
+    .footer-links a:hover { color: var(--pastel-cyan); }
+    @media (max-width: 768px) {
+      header { flex-direction: column; gap: 15px; border-radius: 18px; padding: 16px; }
+      nav ul { justify-content: center; gap: 10px; }
+      nav ul li a { font-size: 0.9rem; padding: 8px 12px; }
+    }
+
+.page-title { text-align: center; padding: 60px 20px; margin-bottom: 40px; }
+.page-title h1 { font-size: 3.5rem; margin-bottom: 10px; text-shadow: 0 4px 15px rgba(0,0,0,0.5); }
+.grid-proyectos { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; margin-bottom: 60px; }
+.robot-card { display: flex; flex-direction: column; padding: 25px; transition: transform 0.3s ease; }
+.robot-card:hover { transform: translateY(-10px); box-shadow: 0 15px 40px rgba(103, 232, 249, 0.15); border-color: var(--pastel-cyan); }
+.robot-card img { width: 100%; height: 200px; object-fit: cover; border-radius: 16px; margin-bottom: 20px; filter: contrast(1.08); }
+.robot-card-body { flex-grow: 1; display: flex; flex-direction: column; justify-content: space-between; }
+.robot-card p { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 25px; text-align: justify; }
+.modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 2000; justify-content: center; align-items: center; backdrop-filter: blur(8px); opacity: 0; transition: opacity 0.3s ease; }
+.modal-overlay.active { display: flex; opacity: 1; }
+.modal-content { background: var(--bg-dark); border: 1px solid var(--pastel-cyan); padding: 50px; border-radius: 20px; max-width: 600px; width: 90%; color: var(--text-main); position: relative; box-shadow: 0 0 40px rgba(103, 232, 249, 0.2); transform: translateY(20px); transition: transform 0.3s ease; }
+.modal-overlay.active .modal-content { transform: translateY(0); }
+.close-modal { position: absolute; top: 20px; right: 25px; font-size: 2rem; cursor: pointer; color: var(--pastel-cyan); border: none; background: none; transition: 0.3s; }
+.close-modal:hover { color: #fff; transform: rotate(90deg); }
+.tech-specs { background: rgba(255,255,255,0.05); padding: 20px; border-radius: 10px; margin-bottom: 20px; font-family: monospace; color: var(--pastel-blue); }
+.info-section { padding: 60px; text-align: center; }
+.info-section p { max-width: 900px; margin: 0 auto 20px auto; font-size: 1.1rem; color: var(--text-main); text-align: justify; }
+.info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-top: 26px; }
+.mini-card { padding: 18px; border-radius: 18px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); text-align: left; }
+.mini-card strong { display: block; color: var(--pastel-cyan); margin-bottom: 8px; }
+</style></head>
+<body>
+<header class="glass"><div class="logo">MARA BOTS</div><nav><ul><li><a href="index.html">INICIO</a></li>
+        <li><a href="objetivo.html">OBJETIVOS</a></li>
+        <li><a href="productos.html" class="active-link">PRODUCTOS</a></li>
+        <li><a href="tienda.html">TIENDA</a></li>
+        <li><a href="dudas.html">DUDAS</a></li>
+        <li><a href="carro.html" class="cart-icon" title="Ver Carrito">🛒<span class="cart-badge" id="cartBadge">0</span></a></li></ul></nav></header>
+<div class="container">
+  <div class="page-title glass" style="margin-top: 20px;"><h1>Productos MARA</h1><p style="color: var(--text-muted); font-size: 1.2rem;">Conoce las soluciones disponibles para operación, monitoreo y despliegue.</p></div>
+  <section class="grid-proyectos">
+    <div class="robot-card glass"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSGCbECWiqJO_u5XJcEj6o9MrtTHha-EdLQ_YEMQyeIdVoJNeOA9uCWz2rLUWkhIJpw9uI&usqp=CAU" alt="MARAiano"><div class="robot-card-body"><div><h3>MARAiano</h3><p>Robot ligero para ríos y lagos. Maniobrable, silencioso y perfecto para zonas con alta densidad de muelles o turismo.</p></div><button onclick="openModal('tech-1')" class="btn-glass">Ver Ficha Técnica</button></div></div>
+    <div class="robot-card glass"><img src="https://www.beonloop.com/wp-content/uploads/2023/03/Shark_resultado.webp" alt="MARAande"><div class="robot-card-body"><div><h3>MARAande</h3><p>Vehículo oceánico blindado de gran escala. Soporta oleajes categoría 4 y procesa plásticos a bordo mediante compactación solar.</p></div><button onclick="openModal('tech-2')" class="btn-glass">Ver Ficha Técnica</button></div></div>
+    <div class="robot-card glass"><img src="https://e01-elmundo.uecdn.es/assets/multimedia/imagenes/2014/12/10/14182080748484.jpg" alt="MARArino"><div class="robot-card-body"><div><h3>MARArino</h3><p>Submarino de aguas profundas. Especializado en remover redes fantasma y baterías hundidas sin perturbar sedimentos ni arrecifes.</p></div><button onclick="openModal('tech-3')" class="btn-glass">Ver Ficha Técnica</button></div></div>
+    <div class="robot-card glass"><img src="https://images.unsplash.com/photo-1579820010410-c10411aaaa88?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="MARAaéreo"><div class="robot-card-body"><div><h3>MARAaéreo</h3><p>Dron explorador de mapeo aéreo. Sobrevuela grandes áreas marítimas enviando coordenadas a los barcos recolectores para optimizar rutas.</p></div><button onclick="openModal('tech-4')" class="btn-glass">Ver Ficha Técnica</button></div></div>
+    <div class="robot-card glass"><img src="https://images.unsplash.com/photo-1500375592092-40eb2168fd21?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="MARAmini"><div class="robot-card-body"><div><h3>MARAmini</h3><p>Unidad compacta para canales estrechos y embarcaderos pequeños. Diseñada para intervenciones rápidas y supervisión diaria.</p></div><button onclick="openModal('tech-5')" class="btn-glass">Ver Ficha Técnica</button></div></div>
+    <div class="robot-card glass"><img src="https://images.unsplash.com/photo-1534787238916-9ba6764efd4f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="MARApuerto"><div class="robot-card-body"><div><h3>MARApuerto</h3><p>Estación de apoyo para muelles y puertos. Coordina descargas, limpieza preventiva y lectura de residuos en zonas de alto tránsito.</p></div><button onclick="openModal('tech-6')" class="btn-glass">Ver Ficha Técnica</button></div></div>
+  </section>
+  <section class="info-section glass">
+    <h2>Inteligencia de Enjambre (Swarm Robotics)</h2>
+    <p>Ningún robot trabaja solo. Hemos desarrollado un protocolo de comunicación acústica submarina y conectividad satelital que permite a los MARA BOTS compartir información de corrientes, densidad de basura y presencia biológica. Si el dron aéreo detecta una mancha de hidrocarburos, el MARAande ajusta inmediatamente su ruta para interceptarla.</p>
+    <div class="info-grid">
+      <div class="mini-card"><strong>Coordinación</strong>La flota comparte rutas, prioridades y alertas en tiempo real.</div>
+      <div class="mini-card"><strong>Seguridad</strong>Los sensores activan evasión automática ante fauna marina.</div>
+      <div class="mini-card"><strong>Optimización</strong>Se reducen recorridos repetidos y se mejora el rendimiento.</div>
+    </div>
+    <div style="margin-top: 40px;"><a href="tienda.html" class="btn-glass" style="width: auto; padding: 15px 40px; font-size: 1.1rem; background: var(--glass-highlight);">Ir a Tienda</a></div>
+  </section>
+</div>
+<div id="tech-1" class="modal-overlay"><div class="modal-content"><button class="close-modal" onclick="closeModal('tech-1')">&times;</button><h2>Ficha Técnica: MARAiano</h2><div class="tech-specs"> > Autonomía: 14 Horas<br> > Capacidad de Carga: 150 KG<br> > Sensores: LiDAR de superficie, Cámara RGB 4K<br> > Material: Polímero reciclado grado naval<br> > Velocidad Máx: 8 nudos</div><p>Unidad altamente versátil y de bajo mantenimiento. Carga sus baterías en 3 horas mediante enchufes portuarios estándar.</p></div></div>
+<div id="tech-2" class="modal-overlay"><div class="modal-content"><button class="close-modal" onclick="closeModal('tech-2')">&times;</button><h2>Ficha Técnica: MARAande</h2><div class="tech-specs"> > Autonomía: 15 Días (Energía Solar Híbrida)<br> > Capacidad de Carga: 2.5 Toneladas<br> > Sensores: Radar marino, Espectrómetro, GPS militar<br> > Extra: Compactador interno de plásticos</div><p>La joya de la corona para operaciones en alta mar, operando 24/7 sin asistencia humana.</p></div></div>
+<div id="tech-3" class="modal-overlay"><div class="modal-content"><button class="close-modal" onclick="closeModal('tech-3')">&times;</button><h2>Ficha Técnica: MARArino</h2><div class="tech-specs"> > Profundidad Máx: 200 Metros<br> > Capacidad de Izado: 500 KG (mediante boyas globo)<br> > Herramientas: Brazos manipuladores con retroalimentación háptica, cortadoras láser</div><p>Diseñado para situaciones extremas donde los buzos humanos no pueden operar de manera segura.</p></div></div>
+<div id="tech-4" class="modal-overlay"><div class="modal-content"><button class="close-modal" onclick="closeModal('tech-4')">&times;</button><h2>Ficha Técnica: MARAaéreo</h2><div class="tech-specs"> > Rango de Vuelo: 50 KM<br> > Sensores: Infrarrojo térmico, Multiespectral (Detecta microplásticos superficiales)<br> > Despliegue: Lanzamiento automático desde el modelo MARAande</div><p>Los "ojos" del enjambre, crucial para maximizar la eficiencia energética del resto de la flota.</p></div></div>
+<div id="tech-5" class="modal-overlay"><div class="modal-content"><button class="close-modal" onclick="closeModal('tech-5')">&times;</button><h2>Ficha Técnica: MARAmini</h2><div class="tech-specs"> > Autonomía: 10 Horas<br> > Capacidad: 60 KG<br> > Sensores: Cámara de inspección, sensor de turbidez<br> > Material: Aleación ligera reciclada</div><p>Perfecto para operaciones frecuentes en zonas estrechas donde la precisión importa tanto como la velocidad.</p></div></div>
+<div id="tech-6" class="modal-overlay"><div class="modal-content"><button class="close-modal" onclick="closeModal('tech-6')">&times;</button><h2>Ficha Técnica: MARApuerto</h2><div class="tech-specs"> > Función Principal: Monitoreo de muelles<br> > Capacidad: 120 KG de residuos por ciclo<br> > Sensores: Hidrocarburos, metal pesado, salinidad<br> > Integración: Control central MARA BOTS</div><p>Unidad de apoyo diseñada para prevenir acumulación de desechos en puntos logísticos críticos.</p></div></div>
+<footer class="glass container" style="margin-bottom: 20px; width: calc(100% - 40px);"><ul class="footer-links"><li><a href="index.html">INICIO</a></li><li><a href="objetivo.html">OBJETIVOS</a></li><li><a href="productos.html">PRODUCTOS</a></li><li><a href="tienda.html">TIENDA</a></li><li><a href="dudas.html">DUDAS</a></li></ul><p style="color: var(--text-muted); font-size: 0.9rem;">&copy; 2026 MARA BOTS. Ingeniería de vanguardia.</p></footer>
+<script>
+    const CART_KEY = 'mara_cart';
+    function getCart() {
+      try {
+        const raw = localStorage.getItem(CART_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (error) {
+        console.warn('No se pudo leer el carrito:', error);
+        return [];
+      }
+    }
+    function saveCart(cart) {
+      localStorage.setItem(CART_KEY, JSON.stringify(cart));
+      updateCartBadge();
+    }
+    function getCartCount() {
+      return getCart().reduce((sum, item) => sum + (Number(item.qty) || 0), 0);
+    }
+    function updateCartBadge() {
+      const badge = document.getElementById('cartBadge');
+      if (!badge) return;
+      const count = getCartCount();
+      badge.textContent = count;
+      badge.style.display = count > 0 ? 'inline-flex' : 'none';
+    }
+    document.addEventListener('DOMContentLoaded', updateCartBadge);
+    window.addEventListener('storage', updateCartBadge);
+    function openModal(id) {
+      const overlay = document.getElementById(id);
+      if (!overlay) return;
+      overlay.style.display = 'flex';
+      requestAnimationFrame(() => overlay.classList.add('active'));
+    }
+    function closeModal(id) {
+      const overlay = document.getElementById(id);
+      if (!overlay) return;
+      overlay.classList.remove('active');
+      setTimeout(() => { overlay.style.display = 'none'; }, 300);
+    }
+    window.addEventListener('click', function(event) {
+      if (event.target && event.target.classList && event.target.classList.contains('modal-overlay')) {
+        event.target.classList.remove('active');
+        setTimeout(() => { event.target.style.display = 'none'; }, 300);
+      }
+    });
+</script>
+</body></html>
